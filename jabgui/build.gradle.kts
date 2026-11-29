@@ -431,7 +431,7 @@ val nativeImageFeatures = sourceSets.create("nativeImageFeatures")
 dependencies {
     "nativeImageFeaturesCompileOnly"("org.graalvm.sdk:nativeimage")
     "nativeImageFeaturesCompileOnly"("org.jspecify:jspecify")
-    // TMP experiment: @TargetClass/@Substitute for the DJL substitution
+    // @TargetClass/@Substitute, used to keep javac out of the native image (see Target_ai_djl_util_ClassLoaderUtils)
     "nativeImageFeaturesCompileOnly"("org.graalvm.nativeimage:svm")
 }
 
@@ -440,7 +440,7 @@ graalvmNative {
         named("main") {
             classpath(nativeImageOnly, nativeImageFeatures.output)
             buildArgs.add("--features=org.jabref.nativeimage.JabRefViewsFeature")
-            // TMP experiment: the substitution class uses the builder's annotation package
+            // The substitution annotations live in a package the native-image builder does not export
             buildArgs.add("--add-exports=org.graalvm.nativeimage.builder/com.oracle.svm.core.annotate=ALL-UNNAMED")
             imageName.set("jabref")
             mainClass.set("org.jabref.Launcher")
